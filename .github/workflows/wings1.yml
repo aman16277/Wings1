@@ -1,0 +1,25 @@
+
+name: Wings Setup
+
+on:
+  workflow_dispatch:
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+
+    steps:
+      - name: Install Wings
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl
+          curl -fsSL https://get.docker.com | sudo sh
+          sudo systemctl enable --now docker
+          sudo mkdir -p /etc/pterodactyl
+          sudo curl -fL -o /usr/local/bin/wings https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_amd64
+          sudo chmod +x /usr/local/bin/wings
+          wings version
+          echo "PUBLIC IP:"
+          curl -4 -s https://api.ipify.org
+          echo
