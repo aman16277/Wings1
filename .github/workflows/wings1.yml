@@ -35,3 +35,6 @@ jobs:
       - name: Test Oracle Tailscale Connection
         run: |
           tailscale ping 100.109.20.28
+      - name: Test Oracle SSH Connection
+        run: |
+          nc -zv 100.109.20.28 22
