@@ -15,26 +15,22 @@ jobs:
         with:
           authkey: ${{ secrets.TS_AUTHKEY }}
 
-      - name: Check Tailscale IP
-        run: |
-          tailscale ip -4
-
-      - name: Install Wings
+      - name: Install Docker and Wings
         run: |
           sudo apt-get update
           sudo apt-get install -y curl
           curl -fsSL https://get.docker.com | sudo sh
           sudo systemctl enable --now docker
+
           sudo mkdir -p /etc/pterodactyl
           sudo curl -fL -o /usr/local/bin/wings https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_amd64
           sudo chmod +x /usr/local/bin/wings
-          wings version
-          echo "PUBLIC IP:"
-          curl -4 -s https://api.ipify.org
-          echo
-      - name: Test Oracle Tailscale Connection
+
+      - name: Configure and Connect Wings
         run: |
-          tailscale ping 100.109.20.28
-      - name: Test Oracle SSH Connection
-        run: |
-          nc -zv 100.109.20.28 22
+          sudo wings configure \
+            --panel-url http://130.210.8.180 \
+            --token "${{ secrets.WINGS_TOKEN }}" \
+            --node 6
+
+          sudo wings
