@@ -10,6 +10,15 @@ jobs:
     timeout-minutes: 350
 
     steps:
+      - name: Connect Tailscale
+        uses: tailscale/github-action@v3
+        with:
+          authkey: ${{ secrets.TS_AUTHKEY }}
+
+      - name: Check Tailscale IP
+        run: |
+          tailscale ip -4
+
       - name: Install Wings
         run: |
           sudo apt-get update
