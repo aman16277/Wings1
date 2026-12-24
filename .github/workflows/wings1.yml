@@ -1,11 +1,29 @@
-echo "CPU CORES:"
-nproc
 
-echo "CPU DETAILS:"
-lscpu
+name: CPU Core Check
 
-echo "CPU MODEL:"
-grep -m1 "model name" /proc/cpuinfo
+on:
+  workflow_dispatch:
 
-echo "CPU FREQUENCY:"
-lscpu | grep -i MHz
+jobs:
+  cpu-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check CPU and RAM
+        run: |
+          echo "===== CPU CORES ====="
+          nproc
+
+          echo "===== CPU MODEL ====="
+          lscpu | grep "Model name"
+
+          echo "===== CPU THREADS ====="
+          lscpu | grep -E "^CPU\(s\):|^Thread|^Core|^Socket"
+
+          echo "===== CPU FREQUENCY ====="
+          lscpu | grep -i MHz || true
+
+          echo "===== RAM ====="
+          free -h
+
+          echo "===== SYSTEM ====="
+          uname -a
