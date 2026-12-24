@@ -32,3 +32,6 @@ jobs:
           echo "PUBLIC IP:"
           curl -4 -s https://api.ipify.org
           echo
+      - name: Test Oracle Tailscale Connection
+        run: |
+          tailscale ping 100.109.20.28
