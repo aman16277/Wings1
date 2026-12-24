@@ -1,23 +1,11 @@
-      - name: Configure and Connect Wings
-        run: |
-          sudo mkdir -p /etc/pterodactyl
-          sudo tee /etc/pterodactyl/config.yml > /dev/null <<'EOF'
-          debug: false
-          uuid: YOUR_NODE_UUID
-          token_id: YOUR_TOKEN_ID
-          token: YOUR_TOKEN
-          api:
-            host: 0.0.0.0
-            port: 8080
-            ssl:
-              enabled: false
-            upload_limit: 100
-          system:
-            data: /var/lib/pterodactyl/volumes
-            sftp:
-              bind_port: 2022
-          allowed_mounts: []
-          remote: http://130.210.8.180
-          EOF
+echo "CPU CORES:"
+nproc
 
-          sudo wings
+echo "CPU DETAILS:"
+lscpu
+
+echo "CPU MODEL:"
+grep -m1 "model name" /proc/cpuinfo
+
+echo "CPU FREQUENCY:"
+lscpu | grep -i MHz
